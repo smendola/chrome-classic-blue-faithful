@@ -4,6 +4,14 @@ The theme has the colors and gradients of Chrome Classic Blue, but you can take 
 
 In fact, you might like to do this *independently* of the theme; whichever theme you settle on, can have "normal" looking tabs instead of the Firefox oval buttons.
 
+**Focused window** — with the optional tab styles applied:
+
+![Curved tabs against the stronger blue frame of a focused Firefox window](https://raw.githubusercontent.com/smendola/chrome-classic-blue-faithful/main/screenshots/focused.png)
+
+**Unfocused window** — the same tab strip with a lighter frame:
+
+![Curved tabs against the pale blue frame of an unfocused Firefox window](https://raw.githubusercontent.com/smendola/chrome-classic-blue-faithful/main/screenshots/unfocused.png)
+
 **Enable custom stylesheets**
 
 1. Type `about:config` in the Firefox **address bar** and press **`Enter`**. If prompted, click **Accept the Risk and Continue**.
