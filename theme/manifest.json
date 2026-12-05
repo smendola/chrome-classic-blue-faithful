@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "version": "1.2",
+  "name": "Chrome Classic Blue Faithful",
+  "theme": {
+    "colors": {
+      "toolbar": "#d2e1f6",
+      "toolbar_text": "#3c4043",
+      "frame": "#4d8bd9",
+      "frame_inactive": "#c9ddf4",
+      "tab_selected": "#d2e1f6",
+      "tab_text": "#000000",
+      "tab_background_text": "#404040",
+      "toolbar_field": "#fcfdfe",
+      "toolbar_field_text": "#202124",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_text_focus": "#202124",
+      "toolbar_field_highlight": "#d3e3fd",
+      "toolbar_field_highlight_text": "#202124",
+      "icon_color": "#5f6368",
+      "button_background_hover": "#20212414",
+      "button_background_active": "#20212410",
+      "toolbar_bottom_separator": "#b8c4d6",
+      "toolbar_vertical_separator": "#5f63684d",
+      "tab_line": "rgb(76, 139, 245)",
+      "popup": "rgb(255, 255, 255)",
+      "popup_text": "#1f1f1f",
+      "popup_border": "#dadce0",
+      "popup_highlight": "#f2f2f2",
+      "popup_highlight_text": "#1f1f1f",
+      "sidebar": "#edf2fa",
+      "sidebar_text": "#3c4043",
+      "sidebar_border": "#edf2fa",
+      "ntp_background": "#ffffff",
+      "ntp_text": "#000000",
+      "tab_loading": "rgb(76, 139, 245)"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{753f4f67-24a4-4e3e-95f9-650d44645f55}"
+    }
+  }
+}

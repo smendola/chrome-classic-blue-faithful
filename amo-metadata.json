@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "en-US": "A light-blue Firefox theme inspired by classic Chrome, with distinct focused and unfocused window colors."
+  },
+  "description": {
+    "en-US": "Chrome Classic Blue Faithful brings the classic light-blue palette to Firefox tabs, toolbars, menus, and the address bar. The native theme applies colors only; it does not change tab shapes.\n\nTo the extent possible under law, the author waives all copyright and related or neighboring rights in their contributions to Chrome Classic Blue Faithful under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/. You may use those contributions without attribution, including commercially. This dedication does not cover third-party rights or trademarks."
+  },
+  "categories": [
+    "solid"
+  ],
+  "version": {
+    "license": "CC-BY-4.0"
+  }
+}
