@@ -88,6 +88,11 @@ background-image: none !important;
 background: #c6dbf6 !important;
 }
 
+/* Remove the navigation toolbar's hairline where it meets the horizontal tabs. */
+:root:not([sidebar-vertical-tabs], [taskbartab]) #nav-bar {
+  border-top-style: none !important;
+}
+
 /* Meet the native toolbar color at the lower edge of the selected tab. */
 :root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
 background: linear-gradient(#fcfeff, var(--toolbar-background-color)) !important;
