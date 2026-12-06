@@ -35,8 +35,8 @@ Copy and paste this into `userChrome.css`
 ```css
 /* Firefox calculates the horizontal strip's minimum height on the root. */
 :root:not([taskbartab], [sidebar-vertical-tabs]) {
-  --tab-min-height: 22px !important;
-  --tab-margin-block: 8px !important;
+  --tab-min-height: 26px !important;
+  --tab-margin-block: 6px !important;
 }
 
 /* Leave a narrow gutter between the window edge and the first tab. */
