@@ -20,9 +20,19 @@
 --tab-margin-block: 6px !important;
 }
 
-/* Leave a narrow gutter between the window edge and the first tab. */
+/* Keep the native leading spacer narrow. */
 :root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar > .titlebar-spacer[type="pre-tabs"] {
 width: 2px !important;
+}
+
+/* Reserve a compact slot for the Firefox icon before the horizontal tabs. */
+:root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar-customization-target::before {
+  content: "";
+  flex: 0 0 20px;
+  margin-left: 6px;
+  align-self: stretch;
+  background: url("chrome://branding/content/icon16.png") center / 16px 16px no-repeat;
+  pointer-events: none;
 }
 
 /* Halve the gutter between adjacent horizontal tab backgrounds. */
