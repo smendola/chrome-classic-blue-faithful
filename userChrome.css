@@ -65,10 +65,21 @@ margin-top: 5px;
 padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
 }
 
-/* Keep the same tab and new-tab fills when the frame loses focus. */
+/* A transparent native tab lets the actual strip show through the mix. */
 :root:not([sidebar-vertical-tabs]) #TabsToolbar {
-  --tab-strip-frame: var(--toolbox-background-color, transparent);
-  --tab-background-color: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--tab-strip-frame));
+  --resting-tab-base: var(--tab-background-color, transparent);
+  --resting-tab-fill: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--resting-tab-base));
+}
+
+/* Classic Blue keeps its stronger tab color when the frame loses focus. */
+@media -moz-pref("extensions.activeThemeID", "{753f4f67-24a4-4e3e-95f9-650d44645f55}") {
+  :root:not([sidebar-vertical-tabs]) #TabsToolbar {
+    --resting-tab-base: var(--toolbox-background-color, transparent);
+  }
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not(:hover, [selected], [multiselected]) .tab-background {
+  background-color: var(--resting-tab-fill) !important;
 }
 
 :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar {
@@ -95,7 +106,7 @@ border-radius: 50% !important;
 
 /* Use the midpoint at rest and the selected tab color on hover. */
 :root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
-  background-color: var(--tab-background-color) !important;
+  background-color: var(--resting-tab-fill) !important;
 }
 
 :root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {

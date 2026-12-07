@@ -1,6 +1,6 @@
 Chrome Classic Blue Faithful brings the light-blue look of classic Google Chrome to Firefox. 
 
-With the theme alone, resting unselected tabs blend into the frame. The optional stylesheet below gives horizontal tabs a classic Chrome curve and tighter spacing. With any theme, resting unselected tabs and the circle behind `+` use the same 50/50 mix of the selected tab and focused frame colors. When the window loses focus, the strip changes to the theme’s unfocused frame color, but the tabs stay at full opacity. The selected tab has a gradient from the address field color to the selected tab color. On hover, the circle matches the selected tab.
+With the theme alone, resting unselected tabs blend into the frame. The optional stylesheet below gives horizontal tabs a classic Chrome curve and tighter spacing. Resting unselected tabs and the circle behind `+` share a 50/50 mix of the selected and native unselected tab backgrounds. Where unselected tabs are transparent, the strip or theme image shows through the mix. Classic Blue uses its focused frame color for the unselected half, even when the window loses focus. When the window loses focus, the strip changes to the theme’s unfocused frame color, but the tabs stay at full opacity. The selected tab has a gradient from the address field color to the selected tab color. On hover, the circle matches the selected tab.
 
 The stylesheet also hides the address field and moves the Extensions button to the right in Firefox Taskbar Tabs app windows.
 
@@ -100,10 +100,21 @@ margin-top: 5px;
 padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
 }
 
-/* Keep the same tab and new-tab fills when the frame loses focus. */
+/* A transparent native tab lets the actual strip show through the mix. */
 :root:not([sidebar-vertical-tabs]) #TabsToolbar {
-  --tab-strip-frame: var(--toolbox-background-color, transparent);
-  --tab-background-color: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--tab-strip-frame));
+  --resting-tab-base: var(--tab-background-color, transparent);
+  --resting-tab-fill: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--resting-tab-base));
+}
+
+/* Classic Blue keeps its stronger tab color when the frame loses focus. */
+@media -moz-pref("extensions.activeThemeID", "{753f4f67-24a4-4e3e-95f9-650d44645f55}") {
+  :root:not([sidebar-vertical-tabs]) #TabsToolbar {
+    --resting-tab-base: var(--toolbox-background-color, transparent);
+  }
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not(:hover, [selected], [multiselected]) .tab-background {
+  background-color: var(--resting-tab-fill) !important;
 }
 
 :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar {
@@ -130,7 +141,7 @@ border-radius: 50% !important;
 
 /* Use the midpoint at rest and the selected tab color on hover. */
 :root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
-  background-color: var(--tab-background-color) !important;
+  background-color: var(--resting-tab-fill) !important;
 }
 
 :root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
