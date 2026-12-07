@@ -1,5 +1,3 @@
-@import url("google-chrome-light-blue/browser.css");
-
 /* Agent sessions:
    OC:x13-cachy:sal:ses_e05098352ffeP8cB22o6fyysHb Created
 */
@@ -54,68 +52,49 @@ curve to 100% 100% with calc(100% - 5px) 100% from origin,
 close);
 }
 
-/* Keep the favicon and close button clear of the 10px sloped edges. */
-#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content {
-margin-top: 5px;
-padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
-}
-
+/* Keep the selected tab's frame from showing through the curved clip. */
 #tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
 border: 0 !important;
 outline: 0 !important;
 box-shadow: none !important;
 }
 
-/* Apply the inactive texture to tabs only; the theme owns the window frame. */
-#tabbrowser-tabs[orient="horizontal"] {
---inactive-tab-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAACACAIAAAA04/g9AAADpElEQVR4nOycW3YjIQxEYQ77X8tsZXYzX8M4iR/dx46tW01hteP6SPvEgCSQ0APa7fefv2UoapmKVkajl6lofTLB0fhVdo7mXQB59LAlZVWhMFfNzr95hg4rMJrA3CVtysadSeta/7fvfbTt3A3s35FpK2AVmtnkQQDOjZd/NnpYhbYwjeYUEmrxDroIXz2BGP3S6xEm7kIeSiQf6Dc+3Wt1hjPHMYQS13BSuOxCD6dpwYY1beyIwCUWck2T2dE0REFRt1rhen02B/lAr7cGGAd3PnAt7HCCVgnGl1W2YpMnnlyUugnIwzqYe1ZovYFum8p0hf8PoG0N0dxdHqFZR5+AGeG0dWuYEU5DEjAjY+1rOj0DOXEvihpp+gOCue4w3lGuJSC9J5QYYrY9JP1cR2bASoXCE3ev4ZAJIRlZWF+DDUepTxDABjKEqteYUpVwwu6J3etGPXGhwBOEM7IwT9paYZErc/maDdA6rRGaJ45zJZtAlIS7KmHf4l7hjIxI4LUXhZA/mDOPr6iQ2zchjhQjTmU1GU/q0Qq3ZBP6AbsKKQgyxc2rCWS6YMVDkr0VE8fnBEfGCERbnwQ92UBA8H5+9Ptjxr/4tvVjMc4rcPwUEBywUW8Ti2FxzBopqygKTeAuRrZqlqCbJVgEc0+sOmw6YhoxyhNxEkDY63LUiU4qFLrqcW4UvQ1QF51N1YNwKBHbna9ZcXrtD9gTmpxViRhfkpFQgVUBbBZMB/5hb3AkrLAzFZrj62hKaYUiciciZMyJEUv7P6Us1WiZdYoKsbGdzU+oIARpJWF5mhzRgBWYdMREo9Fsxek6wQ/kqk7HuelXH4KgArtWIGEgVF4gGn0L8GzsP6Ep2QAjAxJKVDlLhxsvodNI61lRE6FzcGR4Xpkc5uHZVYO6+BvvZFQgugKSDtnPB8Lg5lhXD9APXbvEKuQHODUC0ejM328AApivzNnHlsJpWI5EzXl12qzX7gVu1lNQZWz6Jh/q0FePEDRHjF5BwXhfORuJjMVdaMSktaJvZvfnr8zxWBTWhZxLoJh79BbAEd6ceHU/IYZjymG5elzVHdR5O7uhdCbfjgVV6Eva99XjezCG0wL8JiNlZHECQlFrSSgCcu2yS2WVVG9waKe+CNgGhOnc7S5Utcqc2ZGBtoIjEyVGNsCRqhb5AhkZWd/4rfglrOV46cqZNYuD7UldaFZttDJPHG/bi/SLaxi2WKjgqpMIdEa2+3DaXVZx4z8AAAD//+/nVxYAAAAGSURBVAMA5KokBboScJ4AAAAASUVORK5CYII=");
+/* Keep the favicon and close button clear of the 10px sloped edges. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content {
+margin-top: 5px;
+padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
 }
 
-:root:-moz-window-inactive #tabbrowser-tabs[orient="horizontal"] {
---inactive-tab-image: linear-gradient(#a4c9f5, #99bfe8);
+/* Resting tabs and the new-tab circle share a midpoint with the window frame. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar {
+  --tab-strip-frame: var(--toolbox-background-color, transparent);
+  --tab-background-color: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--tab-strip-frame));
 }
 
-:root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected]) .tab-background {
-background: #a4c9f5 var(--inactive-tab-image) repeat-x top !important;
+:root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar {
+  --tab-strip-frame: var(--toolbox-background-color-inactive, var(--toolbox-background-color, transparent));
 }
 
-:root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected]):hover .tab-background {
-background-color: #b6d3f5 !important;
-background-image: none !important;
-}
-
-:root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[multiselected]:not([selected]) .tab-background {
-background: #c6dbf6 !important;
-}
-
-/* Remove the navigation toolbar's hairline where it meets the horizontal tabs. */
-:root:not([sidebar-vertical-tabs], [taskbartab]) #nav-bar {
-  border-top-style: none !important;
-}
-
-/* Meet the native toolbar color at the lower edge of the selected tab. */
-:root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
-background: linear-gradient(#fcfeff, var(--toolbar-background-color)) !important;
-}
-
-/* Keep the native plus and click target; paint the circle on the icon. */
-:root[lwtheme]:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button) > .toolbarbutton-icon {
+/* Keep the native plus and click target; round the icon background. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button) > .toolbarbutton-icon {
 box-sizing: border-box !important;
 width: 26px !important;
 height: 26px !important;
 translate: 0 2px;
 padding: 6.5px !important;
 border-radius: 50% !important;
-background-color: #a4c9f5 !important;
-fill: #799ab9 !important;
 }
 
-:root[lwtheme]:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover > .toolbarbutton-icon {
-background-color: #b6d3f5 !important;
-fill: #526f8e !important;
+/* Use the midpoint at rest and the selected tab color on hover. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
+  background-color: var(--tab-background-color) !important;
 }
 
-:root[lwtheme]:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):active > .toolbarbutton-icon {
-background-color: #94bae6 !important;
+:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
+  background-color: var(--tab-background-color-selected) !important;
 }
 
+/* Remove the navigation toolbar's hairline where it meets the horizontal tabs. */
+:root:not([sidebar-vertical-tabs], [taskbartab]) #nav-bar {
+  border-top-style: none !important;
+}

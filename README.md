@@ -27,4 +27,4 @@ To bundle a **signed** XPI instead, run `python3 scripts/package.py --signed-xpi
 
 ## License
 
-The author’s contributions are offered under [CC0 1.0](theme/LICENSE.txt). Mozilla’s theme listing uses CC BY 4.0 with CC0 offered separately. Third-party rights and trademarks are excluded; the tab texture embedded in the optional CSS comes from the Chrome Web Store’s *Classic blue theme* (`gapfoeoijjkibljnhednndeabimdilek`).
+The author’s contributions are offered under [CC0 1.0](theme/LICENSE.txt). Mozilla’s theme listing uses CC BY 4.0 with CC0 offered separately. Third-party rights and trademarks are excluded.
