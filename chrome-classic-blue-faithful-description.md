@@ -33,122 +33,160 @@ Copy and paste this into `userChrome.css`
 
 
 ```css
-/* Agent sessions:
-   OC:x13-cachy:sal:ses_e05098352ffeP8cB22o6fyysHb Created
-*/
-/* Hide the address field in Firefox Taskbar Tabs app windows only. */
+/* --- Taskbar Tab app windows --- */
+
+/* Hide the address field in app windows. */
 :root[taskbartab] #urlbar-container {
   display: none !important;
 }
 
-/* Place Extensions at the right end of the app window toolbar. */
+/* Remove flexible spacers so they don't compete with the Extensions button's auto margin. */
 :root[taskbartab] #nav-bar-customization-target toolbarspring {
   display: none !important;
 }
 
+/* Push the Extensions button to the end of the toolbar. */
 :root[taskbartab] #unified-extensions-button {
   margin-inline-start: auto !important;
 }
-/* Firefox calculates the horizontal strip's minimum height on the root. */
+
+/* --- Horizontal tab spacing --- */
+
+/* Set the minimum tab height and vertical margins where Firefox calculates the strip height. */
 :root:not([taskbartab], [sidebar-vertical-tabs]) {
---tab-min-height: 26px !important;
---tab-margin-block: 6px !important;
+  --tab-min-height: 26px !important;
+  --tab-margin-block: 6px !important;
 }
 
-/* Leave a narrow gutter between the window edge and the first tab. */
-:root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar > .titlebar-spacer[type="pre-tabs"] {
-width: 2px !important;
+/* Leave a 2px gap between the window edge and the first tab. */
+:root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar
+  > .titlebar-spacer[type="pre-tabs"] {
+  width: 2px !important;
 }
 
-/* Halve the gutter between adjacent horizontal tab backgrounds. */
+/* Halve the horizontal padding on each side of a tab. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
-padding-inline: calc(var(--tab-margin-overflow-clip) / 2) !important;
+  padding-inline: calc(var(--tab-margin-overflow-clip) / 2) !important;
 }
 
-/* Nest adjacent shoulders without narrowing their curves. */
+/* Overlap neighboring tabs so their curved edges nest together. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab + .tabbrowser-tab {
-margin-inline-start: -8px !important;
+  margin-inline-start: -8px !important;
 }
 
-/* Shape the horizontal tabs without repainting the themed toolbars. */
+/* --- Tab shape and content --- */
+
+/* Shape each tab background so its sloped sides flare out at the toolbar. */
 #tabbrowser-tabs[orient="horizontal"] .tab-background {
-margin-block-end: 0 !important;
-border-radius: 0 !important;
-clip-path: polygon(0 100%, 10px 0, calc(100% - 10px) 0, 100% 100%);
-/* Mirrored curves use control points anchored to the tab's origin. */
-clip-path: shape(from 0 100%,
-curve to 6px calc(100% - 6px) with 5px 100% from origin,
-line to 8px 7px,
-curve to 16px 0 with 9px 0 from origin,
-hline to calc(100% - 16px),
-curve to calc(100% - 8px) 7px with calc(100% - 9px) 0 from origin,
-line to calc(100% - 6px) calc(100% - 6px),
-curve to 100% 100% with calc(100% - 5px) 100% from origin,
-close);
+  margin-block-end: 0 !important;
+  border-radius: 0 !important;
+
+  /* Fall back to straight slopes if shape() is unavailable. */
+  clip-path: polygon(0 100%, 10px 0, calc(100% - 10px) 0, 100% 100%);
+
+  /* Mirrored curves use control points anchored to the tab's origin. */
+  clip-path: shape(
+    from 0 100%,
+    curve to 6px calc(100% - 6px) with 5px 100% from origin,
+    line to 8px 7px,
+    curve to 16px 0 with 9px 0 from origin,
+    hline to calc(100% - 16px),
+    curve to calc(100% - 8px) 7px with calc(100% - 9px) 0 from origin,
+    line to calc(100% - 6px) calc(100% - 6px),
+    curve to 100% 100% with calc(100% - 5px) 100% from origin,
+    close
+  );
 }
 
-/* Keep the selected tab's frame from showing through the curved clip. */
-#tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
-border: 0 !important;
-outline: 0 !important;
-box-shadow: none !important;
-}
-
-/* Keep the favicon and close button clear of the 10px sloped edges. */
+/* Lower unpinned tab content and keep the favicon and close button clear of the slopes. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content {
-margin-top: 5px;
-padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
+  margin-top: 5px;
+  padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
 }
 
-/* A transparent native tab lets the actual strip show through the mix. */
-:root:not([sidebar-vertical-tabs]) #TabsToolbar {
-  --resting-tab-base: var(--tab-background-color, transparent);
-  --resting-tab-fill: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--resting-tab-base));
+/* Remove the selected tab's native border, outline, and shadow for a clean silhouette. */
+#tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
 }
 
-/* Classic Blue keeps its stronger tab color when the frame loses focus. */
-@media -moz-pref("extensions.activeThemeID", "{753f4f67-24a4-4e3e-95f9-650d44645f55}") {
-  :root:not([sidebar-vertical-tabs]) #TabsToolbar {
-    --resting-tab-base: var(--toolbox-background-color, transparent);
-  }
+/* --- Tab colors and selection states --- */
+
+/* Store the blue texture for unselected tabs on the horizontal strip. */
+#tabbrowser-tabs[orient="horizontal"] {
+  --inactive-tab-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAACACAIAAAA04/g9AAADpElEQVR4nOycW3YjIQxEYQ77X8tsZXYzX8M4iR/dx46tW01hteP6SPvEgCSQ0APa7fefv2UoapmKVkajl6lofTLB0fhVdo7mXQB59LAlZVWhMFfNzr95hg4rMJrA3CVtysadSeta/7fvfbTt3A3s35FpK2AVmtnkQQDOjZd/NnpYhbYwjeYUEmrxDroIXz2BGP3S6xEm7kIeSiQf6Dc+3Wt1hjPHMYQS13BSuOxCD6dpwYY1beyIwCUWck2T2dE0REFRt1rhen02B/lAr7cGGAd3PnAt7HCCVgnGl1W2YpMnnlyUugnIwzqYe1ZovYFum8p0hf8PoG0N0dxdHqFZR5+AGeG0dWuYEU5DEjAjY+1rOj0DOXEvihpp+gOCue4w3lGuJSC9J5QYYrY9JP1cR2bASoXCE3ev4ZAJIRlZWF+DDUepTxDABjKEqteYUpVwwu6J3etGPXGhwBOEM7IwT9paYZErc/maDdA6rRGaJ45zJZtAlIS7KmHf4l7hjIxI4LUXhZA/mDOPr6iQ2zchjhQjTmU1GU/q0Qq3ZBP6AbsKKQgyxc2rCWS6YMVDkr0VE8fnBEfGCERbnwQ92UBA8H5+9Ptjxr/4tvVjMc4rcPwUEBywUW8Ti2FxzBopqygKTeAuRrZqlqCbJVgEc0+sOmw6YhoxyhNxEkDY63LUiU4qFLrqcW4UvQ1QF51N1YNwKBHbna9ZcXrtD9gTmpxViRhfkpFQgVUBbBZMB/5hb3AkrLAzFZrj62hKaYUiciciZMyJEUv7P6Us1WiZdYoKsbGdzU+oIARpJWF5mhzRgBWYdMREo9Fsxek6wQ/kqk7HuelXH4KgArtWIGEgVF4gGn0L8GzsP6Ep2QAjAxJKVDlLhxsvodNI61lRE6FzcGR4Xpkc5uHZVYO6+BvvZFQgugKSDtnPB8Lg5lhXD9APXbvEKuQHODUC0ejM328AApivzNnHlsJpWI5EzXl12qzX7gVu1lNQZWz6Jh/q0FePEDRHjF5BwXhfORuJjMVdaMSktaJvZvfnr8zxWBTWhZxLoJh79BbAEd6ceHU/IYZjymG5elzVHdR5O7uhdCbfjgVV6Eva99XjezCG0wL8JiNlZHECQlFrSSgCcu2yS2WVVG9waKe+CNgGhOnc7S5Utcqc2ZGBtoIjEyVGNsCRqhb5AhkZWd/4rfglrOV46cqZNYuD7UldaFZttDJPHG/bi/SLaxi2WKjgqpMIdEa2+3DaXVZx4z8AAAD//+/nVxYAAAAGSURBVAMA5KokBboScJ4AAAAASUVORK5CYII=");
 }
 
-#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not(:hover, [selected], [multiselected]) .tab-background {
-  background-color: var(--resting-tab-fill) !important;
+/* Replace the texture with a subtle gradient when the window loses focus. */
+:root:-moz-window-inactive #tabbrowser-tabs[orient="horizontal"] {
+  --inactive-tab-image: linear-gradient(#a4c9f5, #99bfe8);
 }
 
-:root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar {
-  --inactive-titlebar-opacity: 1;
+/* Tile the texture or gradient across unselected tabs when a theme is active. */
+:root[lwtheme] #tabbrowser-tabs[orient="horizontal"]
+  .tabbrowser-tab:not([selected])
+  .tab-background {
+  background: #a4c9f5 var(--inactive-tab-image) repeat-x top !important;
 }
 
-/* Highlight the selected tab against the unfocused frame, down to the toolbar. */
-@media not (forced-colors: active) {
-  :root:-moz-window-inactive #tabbrowser-tabs[orient="horizontal"] .tab-background[selected],
-  :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
-    background-image: linear-gradient(var(--toolbar-field-background-color), var(--tab-background-color-selected)) !important;
-  }
+/* Use a lighter, solid blue to highlight an unselected tab on hover. */
+:root[lwtheme] #tabbrowser-tabs[orient="horizontal"]
+  .tabbrowser-tab:not([selected]):hover
+  .tab-background {
+  background-color: #b6d3f5 !important;
+  background-image: none !important;
 }
 
-/* Keep the native plus and click target; round the icon background. */
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button) > .toolbarbutton-icon {
-box-sizing: border-box !important;
-width: 26px !important;
-height: 26px !important;
-translate: 0 2px;
-padding: 6.5px !important;
-border-radius: 50% !important;
+/* Distinguish other tabs in a multi-selection from the active tab. */
+:root[lwtheme] #tabbrowser-tabs[orient="horizontal"]
+  .tabbrowser-tab[multiselected]:not([selected])
+  .tab-background {
+  background: #c6dbf6 !important;
 }
 
-/* Use the midpoint at rest and the selected tab color on hover. */
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
-  background-color: var(--resting-tab-fill) !important;
+/* Fade the selected tab into the toolbar color at its lower edge. */
+:root[lwtheme] #tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
+  background: linear-gradient(#fcfeff, var(--toolbar-background-color)) !important;
 }
 
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
-  background-color: var(--tab-background-color-selected) !important;
+/* --- New tab button --- */
+
+/* Draw a blue circle around the native plus without resizing the button's click target. */
+:root[lwtheme]:not([sidebar-vertical-tabs])
+  #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button)
+  > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  translate: 0 2px;
+  padding: 6.5px !important;
+  border-radius: 50% !important;
+  background-color: #a4c9f5 !important;
+  fill: #799ab9 !important;
 }
 
-/* Remove the navigation toolbar's hairline where it meets the horizontal tabs. */
+/* Lighten the circle and darken the plus on hover. */
+:root[lwtheme]:not([sidebar-vertical-tabs])
+  #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button):hover
+  > .toolbarbutton-icon {
+  background-color: #b6d3f5 !important;
+  fill: #526f8e !important;
+}
+
+/* Darken the circle while the button is pressed. */
+:root[lwtheme]:not([sidebar-vertical-tabs])
+  #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button):active
+  > .toolbarbutton-icon {
+  background-color: #94bae6 !important;
+}
+
+/* --- Navigation toolbar --- */
+
+/* Remove the hairline between the horizontal tab strip and the navigation toolbar. */
 :root:not([sidebar-vertical-tabs], [taskbartab]) #nav-bar {
   border-top-style: none !important;
 }
