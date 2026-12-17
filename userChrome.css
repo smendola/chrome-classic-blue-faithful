@@ -1,36 +1,46 @@
-/* Agent sessions:
-   OC:x13-cachy:sal:ses_e05098352ffeP8cB22o6fyysHb Created
-*/
-/* Hide the address field in Firefox Taskbar Tabs app windows only. */
+/* Firefox Taskbar Tabs: app windows
+   ========================================================================== */
+
+/* App windows have no need for the address field. */
 :root[taskbartab] #urlbar-container {
   display: none !important;
 }
 
-/* Continue the right-aligned theme frame across wide app windows. */
+/* Repeat the frame horizontally to cover maximized windows. Keep the theme's
+   own tiling settings for the remaining background layers. */
 :root[taskbartab][sizemode="maximized"][lwtheme-image] {
-  --toolbox-background-repeat: repeat-x, var(--lwt-background-tiling, no-repeat) !important;
+  --toolbox-background-repeat:
+    repeat-x, var(--lwt-background-tiling, no-repeat) !important;
 }
 
-/* Place Extensions at the right end of the app window toolbar. */
+/* Remove flexible spacers so they don't divide up the available space. */
 :root[taskbartab] #nav-bar-customization-target toolbarspring {
   display: none !important;
 }
 
+/* Let the margin before Extensions absorb the free space. */
 :root[taskbartab] #unified-extensions-button {
   margin-inline-start: auto !important;
 }
-/* Firefox calculates the horizontal strip's minimum height on the root. */
+
+/* Horizontal tab strip: height and leading icon
+   ========================================================================== */
+
+/* Firefox calculates the strip height from these root variables. Leave app
+   windows and vertical tabs at their native sizes. */
 :root:not([taskbartab], [sidebar-vertical-tabs]) {
---tab-min-height: 26px !important;
---tab-margin-block: 6px !important;
+  --tab-min-height: 26px !important;
+  --tab-margin-block: 6px !important;
 }
 
 /* Keep the native leading spacer narrow. */
-:root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar > .titlebar-spacer[type="pre-tabs"] {
-width: 2px !important;
+:root:not([sidebar-vertical-tabs], [taskbartab])
+  #TabsToolbar > .titlebar-spacer[type="pre-tabs"] {
+  width: 2px !important;
 }
 
-/* Reserve a compact slot for the Firefox icon before the horizontal tabs. */
+/* Center the 16px Firefox icon in a fixed 20px slot before the first tab.
+   Let pointer events pass through to the toolbar beneath it. */
 :root:not([sidebar-vertical-tabs], [taskbartab]) #TabsToolbar-customization-target::before {
   content: "";
   flex: 0 0 20px;
@@ -40,95 +50,135 @@ width: 2px !important;
   pointer-events: none;
 }
 
-/* Halve the gutter between adjacent horizontal tab backgrounds. */
+/* Horizontal tabs: spacing and curved edges
+   ========================================================================== */
+
+/* Halve Firefox's usual padding on each side of a tab. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab {
-padding-inline: calc(var(--tab-margin-overflow-clip) / 2) !important;
+  padding-inline: calc(var(--tab-margin-overflow-clip) / 2) !important;
 }
 
-/* Nest adjacent shoulders without narrowing their curves. */
+/* Overlap neighboring tabs by 8px so their curved shoulders fit together.
+   The first tab keeps its original position. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab + .tabbrowser-tab {
-margin-inline-start: -8px !important;
+  margin-inline-start: -8px !important;
 }
 
-/* Shape the horizontal tabs without repainting the themed toolbars. */
+/* Extend the background to the toolbar and let the clip define the corners. */
 #tabbrowser-tabs[orient="horizontal"] .tab-background {
-margin-block-end: 0 !important;
-border-radius: 0 !important;
-clip-path: polygon(0 100%, 10px 0, calc(100% - 10px) 0, 100% 100%);
-/* Mirrored curves use control points anchored to the tab's origin. */
-clip-path: shape(from 0 100%,
-curve to 6px calc(100% - 6px) with 5px 100% from origin,
-line to 8px 7px,
-curve to 16px 0 with 9px 0 from origin,
-hline to calc(100% - 16px),
-curve to calc(100% - 8px) 7px with calc(100% - 9px) 0 from origin,
-line to calc(100% - 6px) calc(100% - 6px),
-curve to 100% 100% with calc(100% - 5px) 100% from origin,
-close);
+  margin-block-end: 0 !important;
+  border-radius: 0 !important;
+
+  /* Fall back to straight slopes if Firefox doesn't support shape(). */
+  clip-path: polygon(0 100%, 10px 0, calc(100% - 10px) 0, 100% 100%);
+
+  /* Start at the bottom left, trace the left shoulder, cross the flat top,
+     then mirror the shoulder on the right. Measuring from 100% keeps the
+     right-hand curves the same size as the tab changes width. */
+  clip-path: shape(
+    from 0 100%,
+    curve to 6px calc(100% - 6px) with 5px 100% from origin,
+    line to 8px 7px,
+    curve to 16px 0 with 9px 0 from origin,
+    hline to calc(100% - 16px),
+    curve to calc(100% - 8px) 7px with calc(100% - 9px) 0 from origin,
+    line to calc(100% - 6px) calc(100% - 6px),
+    curve to 100% 100% with calc(100% - 5px) 100% from origin,
+    close
+  );
 }
 
 /* Keep the selected tab's frame from showing through the curved clip. */
 #tabbrowser-tabs[orient="horizontal"] .tab-background[selected] {
-border: 0 !important;
-outline: 0 !important;
-box-shadow: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
 }
 
-/* Keep the favicon and close button clear of the 10px sloped edges. */
+/* Lower the contents of unpinned tabs and add 10px of clearance on each
+   side so the favicon and close button stay inside the slopes. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-content {
-margin-top: 5px;
-padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
+  margin-top: 5px;
+  padding-inline: calc(var(--tab-padding-inline, 6px) + 10px) !important;
 }
 
-/* A transparent native tab lets the actual strip show through the mix. */
+/* Tab colors: resting tabs and inactive windows
+   ========================================================================== */
+
+/* Resting tabs and the new-tab button share a 50/50 mix of the selected
+   and normal tab colors. A transparent base lets the strip show through. */
 :root:not([sidebar-vertical-tabs]) #TabsToolbar {
   --resting-tab-base: var(--tab-background-color, transparent);
-  --resting-tab-fill: color-mix(in srgb, var(--tab-background-color-selected) 50%, var(--resting-tab-base));
+  --resting-tab-fill: color-mix(
+    in srgb,
+    var(--tab-background-color-selected) 50%,
+    var(--resting-tab-base)
+  );
 }
 
-/* Classic Blue keeps its stronger tab color when the frame loses focus. */
+/* For Classic Blue, use the toolbox color as the base so resting tabs
+   keep their stronger tint when the window loses focus. */
 @media -moz-pref("extensions.activeThemeID", "{753f4f67-24a4-4e3e-95f9-650d44645f55}") {
   :root:not([sidebar-vertical-tabs]) #TabsToolbar {
     --resting-tab-base: var(--toolbox-background-color, transparent);
   }
 }
 
-#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not(:hover, [selected], [multiselected]) .tab-background {
+/* Leave hover, selection, and multiple selection feedback to Firefox. */
+#tabbrowser-tabs[orient="horizontal"]
+  .tabbrowser-tab:not(:hover, [selected], [multiselected]) .tab-background {
   background-color: var(--resting-tab-fill) !important;
 }
 
+/* Keep the tab strip fully opaque when another window has focus. */
 :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar {
   --inactive-titlebar-opacity: 1;
 }
 
-/* Highlight the selected tab against the unfocused frame, down to the toolbar. */
+/* In inactive windows, highlight the selected tab and the hovered new-tab
+   button with a gradient. Respect the system palette in forced-colors mode. */
 @media not (forced-colors: active) {
   :root:-moz-window-inactive #tabbrowser-tabs[orient="horizontal"] .tab-background[selected],
-  :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
-    background-image: linear-gradient(var(--toolbar-field-background-color), var(--tab-background-color-selected)) !important;
+  :root:not([sidebar-vertical-tabs]):-moz-window-inactive #TabsToolbar
+    :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
+    background-image: linear-gradient(
+      var(--toolbar-field-background-color),
+      var(--tab-background-color-selected)
+    ) !important;
   }
 }
 
-/* Keep the native plus and click target; round the icon background. */
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button) > .toolbarbutton-icon {
-box-sizing: border-box !important;
-width: 26px !important;
-height: 26px !important;
-translate: 0 2px;
-padding: 6.5px !important;
-border-radius: 50% !important;
+/* New-tab button
+   ========================================================================== */
+
+/* Style the icon in either button placement, preserving the native click
+   target. The padding leaves 13px for the plus inside the 26px circle. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button) > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  translate: 0 2px;
+  padding: 6.5px !important;
+  border-radius: 50% !important;
 }
 
-/* Use the midpoint at rest and the selected tab color on hover. */
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
+/* Match the surrounding resting tabs until the pointer enters the button. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button):not(:hover, :active) > .toolbarbutton-icon {
   background-color: var(--resting-tab-fill) !important;
 }
 
-:root:not([sidebar-vertical-tabs]) #TabsToolbar :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
+/* Match the selected tab on hover. Firefox handles the pressed state. */
+:root:not([sidebar-vertical-tabs]) #TabsToolbar
+  :is(#tabs-newtab-button, #new-tab-button):hover:not(:active) > .toolbarbutton-icon {
   background-color: var(--tab-background-color-selected) !important;
 }
 
-/* Remove the navigation toolbar's hairline where it meets the horizontal tabs. */
+/* Navigation toolbar
+   ========================================================================== */
+
+/* Remove the hairline so the selected tab flows into the toolbar below. */
 :root:not([sidebar-vertical-tabs], [taskbartab]) #nav-bar {
   border-top-style: none !important;
 }
